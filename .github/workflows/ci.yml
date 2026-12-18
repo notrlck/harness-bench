@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate task definitions and sample data
+        run: |
+          python -m json.tool tasks/tasks.json > /dev/null
+          python -c "import json, pathlib; [json.loads(line) for line in pathlib.Path('runs/sample_results.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]"
+
+      - name: Markdown comparison table
+        run: python bench/summarize.py --markdown
+
+      - name: Default ASCII table smoke check
+        run: python bench/summarize.py

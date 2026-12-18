@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "suite": "clean-room-coding-agent-v1",
+  "description": "Six small deterministic coding tasks for side-by-side agent evaluation.",
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Fix off-by-one in inclusive range expansion",
+      "category": "bug-fix",
+      "difficulty": "easy",
+      "tags": ["bug-fix", "off-by-one", "easy"],
+      "prompt": "A helper expands an inclusive integer range such as '2-5' into [2, 3, 4, 5]. The current code stops one element early. Fix the loop boundary while keeping behavior for a single value such as '4-4' returning [4].",
+      "acceptance_checks": [
+        "'2-5' expands to [2, 3, 4, 5]",
+        "'4-4' expands to [4]",
+        "Invalid and reversed ranges still raise ValueError"
+      ]
+    },
+    {
+      "id": "task-002",
+      "title": "Handle escaped delimiters in CSV-like parser",
+      "category": "parser",
+      "difficulty": "medium",
+      "tags": ["parser", "edge-case", "escaped-delimiters", "medium"],
+      "prompt": "A small parser splits lines on commas and currently ignores backslash escapes. Update it so an escaped comma stays inside the current field and a doubled backslash produces one literal backslash, without changing behavior for plain input.",
+      "acceptance_checks": [
+        "Plain comma-separated lines produce the same fields as before",
+        "Escaped commas are included literally in the current field",
+        "Doubled backslashes collapse to a single backslash"
+      ]
+    },
+    {
+      "id": "task-003",
+      "title": "Add --dry-run flag to a JSONL formatter CLI",
+      "category": "cli",
+      "difficulty": "easy",
+      "tags": ["cli", "flag", "dry-run", "easy"],
+      "prompt": "Add a --dry-run flag to a CLI that rewrites JSONL files in place. When set, validate inputs and print what would change, but do not modify any files. Default behavior without the flag remains unchanged.",
+      "acceptance_checks": [
+        "--dry-run validates JSONL input and reports planned changes",
+        "Files remain byte-for-byte unchanged in --dry-run mode",
+        "Running without --dry-run preserves existing behavior"
+      ]
+    },
+    {
+      "id": "task-004",
+      "title": "Refactor duplicated record validation into one helper",
+      "category": "refactor",
+      "difficulty": "medium",
+      "tags": ["refactor", "deduplication", "validation", "medium"],
+      "prompt": "Two functions repeat the same record validation checks. Extract a single validation helper used by both functions, preserve all existing error messages and return values, and keep the public function signatures unchanged.",
+      "acceptance_checks": [
+        "One validation helper is used by both call sites",
+        "Existing error messages and return values are preserved",
+        "Public function signatures and normal outputs remain unchanged"
+      ]
+    },
+    {
+      "id": "task-005",
+      "title": "Add boundary tests for a retry backoff helper",
+      "category": "unit-test",
+      "difficulty": "medium",
+      "tags": ["unit-test", "boundary", "retry", "medium"],
+      "prompt": "Write unit tests for a helper that computes exponential retry delays (base 100 ms, factor 2, cap 1000 ms). Cover attempt 0, the cap boundary, attempts beyond the cap, and negative attempts raising ValueError. Do not modify production code.",
+      "acceptance_checks": [
+        "Attempt 0 returns the 100 ms base delay",
+        "Delays double until reaching the 1000 ms cap and then stay capped",
+        "Negative attempts raise ValueError"
+      ]
+    },
+    {
+      "id": "task-006",
+      "title": "Optimize duplicate detection in a list of records",
+      "category": "perf",
+      "difficulty": "hard",
+      "tags": ["performance", "algorithm", "deduplication", "hard"],
+      "prompt": "A record deduplicator compares every item with every previous item and times out on large inputs. Replace the O(n^2) scan with a hash-based approach while preserving first-seen order and existing behavior for missing or empty identifiers. Include a short benchmark note showing linear scaling.",
+      "acceptance_checks": [
+        "First-seen order and duplicate elimination are preserved",
+        "Missing and empty identifiers keep existing behavior",
+        "Implementation uses a hash-based pass and includes a linear-scaling benchmark note"
+      ]
+    }
+  ]
+}

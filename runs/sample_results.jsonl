@@ -1,0 +1,12 @@
+{"run_id": "run-001", "tier": "fast", "task_id": "task-001", "category": "bug-fix", "difficulty": "easy", "passed": true, "latency_s": 9.8, "tokens": 1180, "retries": 0}
+{"run_id": "run-002", "tier": "fast", "task_id": "task-002", "category": "parser", "difficulty": "medium", "passed": false, "latency_s": 16.4, "tokens": 2140, "retries": 2}
+{"run_id": "run-003", "tier": "fast", "task_id": "task-003", "category": "cli", "difficulty": "easy", "passed": true, "latency_s": 10.6, "tokens": 1290, "retries": 0}
+{"run_id": "run-004", "tier": "fast", "task_id": "task-004", "category": "refactor", "difficulty": "medium", "passed": true, "latency_s": 15.2, "tokens": 2010, "retries": 0}
+{"run_id": "run-005", "tier": "fast", "task_id": "task-005", "category": "unit-test", "difficulty": "medium", "passed": true, "latency_s": 14.9, "tokens": 1930, "retries": 0}
+{"run_id": "run-006", "tier": "fast", "task_id": "task-006", "category": "perf", "difficulty": "hard", "passed": false, "latency_s": 21.8, "tokens": 2870, "retries": 1}
+{"run_id": "run-007", "tier": "reasoning", "task_id": "task-001", "category": "bug-fix", "difficulty": "easy", "passed": true, "latency_s": 28.4, "tokens": 5120, "retries": 0}
+{"run_id": "run-008", "tier": "reasoning", "task_id": "task-002", "category": "parser", "difficulty": "medium", "passed": true, "latency_s": 46.2, "tokens": 6840, "retries": 0}
+{"run_id": "run-009", "tier": "reasoning", "task_id": "task-003", "category": "cli", "difficulty": "easy", "passed": true, "latency_s": 30.1, "tokens": 5480, "retries": 0}
+{"run_id": "run-010", "tier": "reasoning", "task_id": "task-004", "category": "refactor", "difficulty": "medium", "passed": true, "latency_s": 39.7, "tokens": 6210, "retries": 0}
+{"run_id": "run-011", "tier": "reasoning", "task_id": "task-005", "category": "unit-test", "difficulty": "medium", "passed": true, "latency_s": 36.8, "tokens": 5980, "retries": 0}
+{"run_id": "run-012", "tier": "reasoning", "task_id": "task-006", "category": "perf", "difficulty": "hard", "passed": true, "latency_s": 51.5, "tokens": 7420, "retries": 1}
